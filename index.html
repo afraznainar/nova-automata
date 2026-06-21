@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Automata — AI Automation Agency Dubai</title>
+    <meta name="description" content="Dubai-based AI automation agency. Custom AI agents, chatbots, and workflow automation for businesses in the UAE.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e2e2e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(99,102,241,.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 60%, rgba(168,85,247,.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(59,130,246,.04) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #a78bfa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            color: #9292a0; text-decoration: none; font-size: .9rem; font-weight: 500;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: #e2e2e8; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 12px; font-weight: 600; font-size: .9rem;
+            text-decoration: none; cursor: pointer; border: none;
+            transition: all .3s; font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; box-shadow: 0 4px 20px rgba(99,102,241,.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,.4);
+        }
+        .btn-outline {
+            background: transparent; color: #e2e2e8;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+        .btn-outline:hover { border-color: #6366f1; background: rgba(99,102,241,.1); }
+
+        .hero {
+            padding: 100px 0 80px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 16px; border-radius: 100px;
+            background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.2);
+            font-size: .8rem; color: #a5b4fc; margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: 3.5rem; font-weight: 800; line-height: 1.1;
+            background: linear-gradient(135deg, #f0f0ff 0%, #a5b4fc 50%, #c4b5fd 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            max-width: 800px; margin: 0 auto 24px;
+        }
+        .hero p {
+            font-size: 1.15rem; color: #9292a0; max-width: 600px; margin: 0 auto 40px;
+        }
+        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+            padding: 60px 0; border-top: 1px solid rgba(255,255,255,.06);
+            border-bottom: 1px solid rgba(255,255,255,.06); margin-top: 40px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem; font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #a78bfa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-label { color: #9292a0; font-size: .9rem; margin-top: 4px; }
+
+        section { padding: 80px 0; }
+        .section-label {
+            display: inline-block; font-size: .8rem; font-weight: 600;
+            color: #a5b4fc; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 2.5rem; font-weight: 700; line-height: 1.2;
+            margin-bottom: 16px; max-width: 600px;
+        }
+        .section-subtitle {
+            color: #9292a0; font-size: 1.05rem; max-width: 550px; line-height: 1.7;
+        }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+        }
+        .service-card {
+            background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 16px; padding: 32px; transition: all .3s;
+        }
+        .service-card:hover {
+            border-color: rgba(99,102,241,.3); transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+        }
+        .service-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 20px;
+        }
+        .service-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; }
+        .service-card p { color: #9292a0; font-size: .9rem; line-height: 1.7; }
+
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+        .step {
+            text-align: center; padding: 32px 20px;
+            border: 1px solid rgba(255,255,255,.06); border-radius: 16px;
+            background: rgba(255,255,255,.02); position: relative;
+        }
+        .step-number {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: .9rem; margin: 0 auto 16px;
+        }
+        .step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .step p { color: #9292a0; font-size: .85rem; line-height: 1.6; }
+
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 16px; padding: 32px; transition: all .3s; position: relative;
+        }
+        .pricing-card.featured {
+            border-color: #6366f1; background: rgba(99,102,241,.05);
+            transform: scale(1.05);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular'; position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; font-size: .75rem; font-weight: 600;
+            padding: 4px 16px; border-radius: 20px;
+        }
+        .pricing-card h3 { font-size: 1.1rem; font-weight: 600; }
+        .pricing-card .price { font-size: 2.5rem; font-weight: 800; margin: 8px 0; }
+        .pricing-card .price span { font-size: 1rem; font-weight: 400; color: #9292a0; }
+        .pricing-card .duration { color: #9292a0; font-size: .85rem; margin-bottom: 20px; }
+        .pricing-card ul { list-style: none; margin-bottom: 24px; }
+        .pricing-card ul li {
+            padding: 8px 0; font-size: .9rem; color: #c4c4d0;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .pricing-card ul li::before { content: '✓'; color: #818cf8; font-weight: 700; }
+
+        .faq-grid { display: grid; gap: 16px; margin-top: 48px; }
+        .faq-item {
+            background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 12px; padding: 24px; cursor: pointer; transition: all .2s;
+        }
+        .faq-item:hover { border-color: rgba(99,102,241,.2); }
+        .faq-question {
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1rem;
+        }
+        .faq-question span { color: #818cf8; font-size: 1.2rem; }
+        .faq-answer {
+            color: #9292a0; font-size: .9rem; margin-top: 12px; line-height: 1.7;
+            display: none;
+        }
+        .faq-item.open .faq-answer { display: block; }
+
+        /* ─── Testimonials ─── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all .4s cubic-bezier(.4,0,.2,1);
+            display: flex;
+            flex-direction: column;
+        }
+        .testimonial-card:hover {
+            border-color: rgba(99,102,241,.25);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0,0,0,.35);
+            background: rgba(255,255,255,.05);
+        }
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: .9rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .testimonial-quote {
+            color: #c4c4d0;
+            font-size: .9rem;
+            line-height: 1.8;
+            flex: 1;
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid rgba(99,102,241,.3);
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .testimonial-info h4 {
+            font-size: .9rem;
+            font-weight: 600;
+        }
+        .testimonial-info p {
+            font-size: .78rem;
+            color: #9292a0;
+        }
+
+        /* ─── Scroll Animations ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s cubic-bezier(.4,0,.2,1),
+                        transform .7s cubic-bezier(.4,0,.2,1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: .1s; }
+        .reveal-delay-2 { transition-delay: .2s; }
+        .reveal-delay-3 { transition-delay: .3s; }
+        .reveal-delay-4 { transition-delay: .4s; }
+        .reveal-delay-5 { transition-delay: .5s; }
+        .reveal-delay-6 { transition-delay: .6s; }
+
+        .cta-section {
+            text-align: center; padding: 80px 0;
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+        .cta-section h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; }
+        .cta-section p { color: #9292a0; max-width: 500px; margin: 0 auto 32px; }
+
+        footer {
+            text-align: center; padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,.06);
+            color: #666; font-size: .85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .stats { grid-template-columns: 1fr; gap: 24px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: none; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 480px) {
+            .process-steps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<nav class="container">
+    <div class="logo">Nova Automata</div>
+    <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 8px 20px; font-size: .85rem;">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero container">
+    <div class="hero-badge">📍 Dubai, UAE — Serving businesses across the Gulf</div>
+    <h1>AI Automation That<br>Actually Works for<br>Your Business</h1>
+    <p>We build custom AI agents that automate your customer inquiries, lead qualification, and document processing — so your team can focus on what matters.</p>
+    <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a Free Demo →</a>
+        <a href="sales-kit/roi-calculator.html" class="btn btn-outline">Calculate Your ROI ↗</a>
+        <a href="#services" class="btn btn-outline">See Our Services</a>
+    </div>
+</section>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">65%</div>
+            <div class="stat-label">Average inquiry deflection rate</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">&lt;5s</div>
+            <div class="stat-label">Average response time</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3-5x</div>
+            <div class="stat-label">ROI within 3 months</div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="sales-kit/case-study-template.md"
+           style="color: #818cf8; font-size: .85rem; text-decoration: none; transition: color .2s;"
+           onmouseover="this.style.color='#a5b4fc'"
+           onmouseout="this.style.color='#818cf8'">
+            📖 See how we deliver these results → Read a case study
+        </a>
+    </div>
+</div>
+
+<section id="services" class="container">
+    <div class="section-label">What We Build</div>
+    <h2 class="section-title">Custom AI Solutions for Dubai Businesses</h2>
+    <p class="section-subtitle">We don't sell generic chatbots. We study your workflow and build a custom AI agent that fits your exact needs — in English and Arabic.</p>
+    <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+            <div class="service-icon" style="background: rgba(99,102,241,.15);">💬</div>
+            <h3>AI Customer Support</h3>
+            <p>24/7 WhatsApp and web chatbot that handles FAQs, order tracking, booking inquiries, and escalates complex issues to your team — instantly, in English or Arabic.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+            <div class="service-icon" style="background: rgba(168,85,247,.15);">🎯</div>
+            <h3>Lead Qualification</h3>
+            <p>AI agents that qualify leads within seconds — asking the right questions, scoring hot leads, and booking meetings automatically. No lead ever goes cold.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+            <div class="service-icon" style="background: rgba(34,211,238,.15);">📄</div>
+            <h3>Document Processing</h3>
+            <p>Extract data from invoices, purchase orders, contracts, and customs documents automatically. Handles Arabic & English text. Integrates with your existing systems.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+            <div class="service-icon" style="background: rgba(250,204,21,.15);">🔄</div>
+            <h3>Workflow Automation</h3>
+            <p>Connect your tools — CRM, accounting, inventory, email. Automate repetitive workflows that currently require manual data entry across multiple systems.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-5">
+            <div class="service-icon" style="background: rgba(52,211,153,.15);">📊</div>
+            <h3>Data Extraction & Reports</h3>
+            <p>AI that reads your reports, extracts key metrics, and sends daily summaries. Turn hours of manual reporting into a 30-second glance at your dashboard.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-6">
+            <div class="service-icon" style="background: rgba(244,114,182,.15);">🔗</div>
+            <h3>Custom Integrations</h3>
+            <p>Connect any tool or platform — WhatsApp Business API, Shopify, Salesforce, Zoho, HubSpot, or custom APIs. We make your systems talk to each other.</p>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From Discovery to Live in 2 Weeks</h2>
+    <p class="section-subtitle">We move fast. Most projects go from first call to live deployment in under 14 days.</p>
+    <div class="process-steps">
+        <div class="step reveal reveal-delay-1">
+            <div class="step-number">1</div>
+            <h4>Discovery Call</h4>
+            <p>30-min call to map your workflow, identify bottlenecks, and define success metrics.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+            <div class="step-number">2</div>
+            <h4>Free PoC</h4>
+            <p>We build a working proof-of-concept for 1 specific process — free of charge.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+            <div class="step-number">3</div>
+            <h4>Build & Test</h4>
+            <p>Full development with your feedback at every stage. Arabic & English testing included.</p>
+        </div>
+        <div class="step reveal reveal-delay-4">
+            <div class="step-number">4</div>
+            <h4>Go Live</h4>
+            <p>Deployment, team training, and ongoing support. We monitor and optimize continuously.</p>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="container">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-subtitle">Setup fee + monthly retainer. No hidden costs. No long-term lock-in (3-month minimum).</p>
+    <div class="pricing-grid">
+        <div class="pricing-card reveal reveal-delay-1">
+            <h3>Starter</h3>
+            <div class="price">$3,000 <span>setup</span></div>
+            <div class="duration">+ $300/month</div>
+            <ul>
+                <li>WhatsApp + Web chatbot</li>
+                <li>Custom knowledge base</li>
+                <li>English + Arabic support</li>
+                <li>24/7 automated responses</li>
+                <li>Lead capture</li>
+                <li>2-week delivery</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+        <div class="pricing-card featured reveal reveal-delay-2">
+            <h3>Growth</h3>
+            <div class="price">$5,000 <span>setup</span></div>
+            <div class="duration">+ $500/month</div>
+            <ul>
+                <li>Everything in Starter</li>
+                <li>Lead qualification & scoring</li>
+                <li>CRM integration</li>
+                <li>Email/SMS follow-ups</li>
+                <li>Monthly performance reports</li>
+                <li>3-week delivery</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+        <div class="pricing-card reveal reveal-delay-3">
+            <h3>Enterprise</h3>
+            <div class="price">$8,000 <span>setup</span></div>
+            <div class="duration">+ $800/month</div>
+            <ul>
+                <li>Everything in Growth</li>
+                <li>Full workflow automation</li>
+                <li>Multi-system integration</li>
+                <li>AI document processing</li>
+                <li>Analytics dashboard</li>
+                <li>4-6 week delivery</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials" class="container">
+    <div class="section-label">Client Results</div>
+    <h2 class="section-title">Trusted by Dubai Businesses</h2>
+    <p class="section-subtitle">Real results from real clients across the UAE. Here's what business owners say about working with us.</p>
+    <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote">
+                "We were drowning in WhatsApp inquiries — 200+ per day. Nova Automata's AI agent handles 70% of them automatically. Our response time went from 2 hours to 3 seconds. Best investment we've made this year."
+            </div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">SK</div>
+                <div class="testimonial-info">
+                    <h4>Sarah Khalid</h4>
+                    <p>Founder, Skyline Properties — Dubai Marina</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote">
+                "Our team used to spend 40 hours a week on customer service. Now it's 6 hours. The AI handles inquiries in both English and Arabic flawlessly. Our customers love getting instant answers at 11 PM."
+            </div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">OA</div>
+                <div class="testimonial-info">
+                    <h4>Omar Al-Ahmad</h4>
+                    <p>CEO, Golden Cart E-Commerce — Dubai</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote">
+                "The document processing alone saved us thousands of hours. Invoices, POs, customs docs — the AI extracts everything automatically. We went from 3 days of manual data entry to 15 minutes."
+            </div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">RN</div>
+                <div class="testimonial-info">
+                    <h4>Rashid Al Nuaimi</h4>
+                    <p>Director, Gulf Logistics & Trading — Sharjah</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faq-grid">
+        <div class="faq-item reveal reveal-delay-1">
+            <div class="faq-question">Which industries do you work with? <span>+</span></div>
+            <div class="faq-answer">We specialize in real estate, e-commerce, trading/logistics, and SME services (clinics, salons, consultants). But we can build for any industry — if you have a repetitive workflow, we can automate it.</div>
+        </div>
+        <div class="faq-item reveal reveal-delay-2">
+            <div class="faq-question">Does it support Arabic? <span>+</span></div>
+            <div class="faq-answer">Yes! Our AI handles Modern Standard Arabic, Gulf dialects, and English. It can detect the language the customer is using and respond in the same language. Bilingual support is standard in every package.</div>
+        </div>
+        <div class="faq-item reveal reveal-delay-3">
+            <div class="faq-question">How long does it take to build? <span>+</span></div>
+            <div class="faq-answer">Most projects go from first call to live deployment in 2-4 weeks. We start with a free proof-of-concept in 3 days so you can see exactly what you're getting before committing.</div>
+        </div>
+        <div class="faq-item reveal reveal-delay-4">
+            <div class="faq-question">What if I'm not satisfied? <span>+</span></div>
+            <div class="faq-answer">We build the PoC for free — you only pay when you're happy with the demo. After deployment, we monitor performance and make adjustments. If it's not delivering ROI within 3 months, we'll work with you to fix it.</div>
+        </div>
+        <div class="faq-item reveal reveal-delay-5">
+            <div class="faq-question">Do you host the system? <span>+</span></div>
+            <div class="faq-answer">Yes, hosting and infrastructure are included in the monthly fee. We use Dubai-based cloud servers for data residency compliance. We handle all maintenance, updates, and monitoring.</div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="cta-section container">
+    <h2>Ready to Automate Your Business?</h2>
+    <p>Book a free 15-minute discovery call. We'll map your workflow and show you exactly what automation can do for your business — no obligation.</p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://wa.me/971502904419" class="btn btn-primary">Chat on WhatsApp →</a>
+        <a href="mailto:afraznainar101@gmail.com" class="btn btn-outline">Email Us</a>
+    </div>
+    <p style="margin-top: 24px; color: #666; font-size: .85rem;">Response time: &lt; 1 hour during business hours</p>
+</section>
+
+<footer class="container">
+    <p>© 2026 Nova Automata — Dubai, UAE. Built with AI, powered by humans.</p>
+</footer>
+
+<script>
+    // ─── FAQ Accordion ─────────────────────────────────────────────────
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+
+    // ─── Scroll-triggered Reveal Animations ────────────────────────────
+    function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal');
+        if (!revealEls.length) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealEls.forEach(el => observer.observe(el));
+    }
+
+    // ─── Animated Stat Counter ──────────────────────────────────────────
+    function initStatCounter() {
+        const statsSection = document.querySelector('.stats');
+        if (!statsSection) return;
+
+        let counted = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counted) {
+                    counted = true;
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+    }
+
+    function animateStats() {
+        const numbers = document.querySelectorAll('.stat-number');
+        numbers.forEach(el => {
+            const text = el.textContent;
+            // Check if this is a special format we should preserve as-is
+            if (text.includes('<') || text.includes('-')) {
+                // Animate just the first number
+                const match = text.match(/[\d.]+/);
+                if (!match) return;
+                const target = parseFloat(match[0]);
+                const fullText = text;
+                const duration = 1200;
+                const start = performance.now();
+
+                function update(now) {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Number.isInteger(target) ? Math.round(eased * target) : (eased * target).toFixed(1);
+                    el.textContent = fullText.replace(/[\d.]+/, current.toString());
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+                return;
+            }
+
+            // Simple number with optional % or x suffix
+            const match = text.match(/^([\d.]+)([%x]?)$/);
+            if (!match) return;
+            const target = parseFloat(match[1]);
+            const suffix = match[2] || '';
+            const duration = 1500;
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = eased * target;
+                el.textContent = (Number.isInteger(target) ? Math.round(current) : current.toFixed(1)) + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        });
+    }
+
+    // ─── Parallax gradient on mouse move ────────────────────────────────
+    function initParallaxGradient() {
+        const bg = document.querySelector('.gradient-bg');
+        if (!bg) return;
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 10;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+            bg.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    }
+
+    // ─── Smooth nav link scroll offset ──────────────────────────────────
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(anchor.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ─── Init ───────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        initScrollReveal();
+        initStatCounter();
+        initParallaxGradient();
+    });
+</script>
+</body>
+</html>

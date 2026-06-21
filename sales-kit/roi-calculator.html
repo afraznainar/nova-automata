@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI Calculator — Nova Automata</title>
+    <meta name="description" content="Calculate how much your business can save with AI automation from Nova Automata.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e2e2e8;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .gradient-bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(99,102,241,.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(168,85,247,.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+        /* ─── Header ─── */
+        header {
+            padding: 32px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #a78bfa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .back-link {
+            color: #9292a0;
+            text-decoration: none;
+            font-size: .85rem;
+            transition: color .2s;
+        }
+        .back-link:hover { color: #e2e2e8; }
+
+        /* ─── Hero ─── */
+        .hero {
+            padding: 60px 0 48px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0f0ff 0%, #a5b4fc 50%, #c4b5fd 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            color: #9292a0;
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ─── Calculator Layout ─── */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            padding-bottom: 60px;
+        }
+
+        /* ─── Input Panel ─── */
+        .input-panel {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 20px;
+            padding: 32px;
+        }
+        .input-panel h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .85rem;
+            font-weight: 500;
+            color: #c4c4d0;
+            margin-bottom: 8px;
+        }
+        .input-group label .value-display {
+            color: #818cf8;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+        .input-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255,255,255,.08);
+            border-radius: 3px;
+            outline: none;
+            transition: background .2s;
+        }
+        .input-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(99,102,241,.3);
+            transition: transform .2s;
+        }
+        .input-group input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .input-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            cursor: pointer;
+            border: none;
+        }
+        .input-range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: .7rem;
+            color: #555;
+            margin-top: 4px;
+        }
+
+        /* ─── Preset Buttons ─── */
+        .presets {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .preset-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: .78rem;
+            font-weight: 500;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+            color: #9292a0;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+        }
+        .preset-btn:hover {
+            border-color: rgba(99,102,241,.3);
+            color: #e2e2e8;
+            background: rgba(99,102,241,.08);
+        }
+        .preset-btn.active {
+            border-color: #6366f1;
+            background: rgba(99,102,241,.12);
+            color: #a5b4fc;
+        }
+
+        /* ─── Results Panel ─── */
+        .results-panel {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+        }
+        .results-panel h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .roi-big-number {
+            text-align: center;
+            padding: 24px;
+            background: rgba(99,102,241,.06);
+            border: 1px solid rgba(99,102,241,.15);
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+        .roi-big-number .label {
+            font-size: .85rem;
+            color: #9292a0;
+            margin-bottom: 4px;
+        }
+        .roi-big-number .number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #a78bfa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .roi-big-number .sub {
+            font-size: .85rem;
+            color: #9292a0;
+            margin-top: 4px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .metric-card .label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .metric-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e2e2e8;
+        }
+        .metric-card .value.green { color: #34d399; }
+        .metric-card .value.purple { color: #a78bfa; }
+        .metric-card .value.blue { color: #60a5fa; }
+        .metric-card .value.orange { color: #fb923c; }
+        .metric-card .sub {
+            font-size: .75rem;
+            color: #555;
+        }
+
+        .recommendation {
+            margin-top: auto;
+            background: rgba(52,211,153,.06);
+            border: 1px solid rgba(52,211,153,.15);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .recommendation .icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .recommendation .text {
+            font-size: .85rem;
+            color: #c4c4d0;
+            line-height: 1.6;
+        }
+        .recommendation .text strong {
+            color: #34d399;
+        }
+
+        /* ─── CTA ─── */
+        .cta-bar {
+            text-align: center;
+            padding: 40px 0 60px;
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+        .cta-bar h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .cta-bar p {
+            color: #9292a0;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all .3s;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(99,102,241,.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #e2e2e8;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+        .btn-outline:hover {
+            border-color: #6366f1;
+            background: rgba(99,102,241,.1);
+        }
+        .cta-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,.06);
+            color: #555;
+            font-size: .8rem;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .calculator-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .roi-big-number .number { font-size: 2.2rem; }
+            .metric-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .input-panel, .results-panel { padding: 20px; }
+            .metric-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<header class="container">
+    <a href="../index.html" class="logo">Nova Automata</a>
+    <a href="../index.html" class="back-link">← Back to Home</a>
+</header>
+
+<section class="hero container">
+    <h1>AI Automation ROI Calculator</h1>
+    <p>See exactly how much your business can save with a custom AI agent. Adjust the sliders to match your business.</p>
+</section>
+
+<section class="container">
+    <div class="calculator-grid">
+        <!-- ─── Input Panel ─── -->
+        <div class="input-panel">
+            <h2>📊 Your Business</h2>
+
+            <!-- Presets -->
+            <div class="presets">
+                <button class="preset-btn" data-preset="real-estate">🏠 Real Estate</button>
+                <button class="preset-btn" data-preset="ecommerce">🛒 E-commerce</button>
+                <button class="preset-btn" data-preset="clinic">🏥 Clinic</button>
+                <button class="preset-btn" data-preset="trading">📦 Trading</button>
+                <button class="preset-btn" data-preset="restaurant">🍽️ Restaurant</button>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Daily customer inquiries
+                    <span class="value-display" id="inquiriesVal">100</span>
+                </label>
+                <input type="range" id="inquiries" min="10" max="500" value="100" step="10">
+                <div class="input-range-labels">
+                    <span>10/day</span>
+                    <span>500/day</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    % that are repetitive/FAQs
+                    <span class="value-display" id="repetitiveVal">60</span>
+                    <span>%</span>
+                </label>
+                <input type="range" id="repetitive" min="20" max="90" value="60" step="5">
+                <div class="input-range-labels">
+                    <span>20%</span>
+                    <span>90%</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Minutes per inquiry (human)
+                    <span class="value-display" id="minutesVal">5</span>
+                </label>
+                <input type="range" id="minutes" min="1" max="20" value="5" step="1">
+                <div class="input-range-labels">
+                    <span>1 min</span>
+                    <span>20 min</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Team hourly cost (per person)
+                    <span class="value-display" id="hourlyRateVal">$25</span>
+                </label>
+                <input type="range" id="hourlyRate" min="5" max="100" value="25" step="5">
+                <div class="input-range-labels">
+                    <span>$5/hr</span>
+                    <span>$100/hr</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Average deal/order value
+                    <span class="value-display" id="dealValueVal">$500</span>
+                </label>
+                <input type="range" id="dealValue" min="10" max="10000" value="500" step="50">
+                <div class="input-range-labels">
+                    <span>$10</span>
+                    <span>$10,000</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Monthly qualified leads (currently)
+                    <span class="value-display" id="leadsVal">50</span>
+                </label>
+                <input type="range" id="leads" min="5" max="500" value="50" step="5">
+                <div class="input-range-labels">
+                    <span>5/mo</span>
+                    <span>500/mo</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>
+                    Current lead conversion rate
+                    <span class="value-display" id="convRateVal">10</span>
+                    <span>%</span>
+                </label>
+                <input type="range" id="convRate" min="1" max="40" value="10" step="1">
+                <div class="input-range-labels">
+                    <span>1%</span>
+                    <span>40%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Results Panel ─── -->
+        <div class="results-panel">
+            <h2>📈 Your Projected Savings</h2>
+
+            <div class="roi-big-number">
+                <div class="label">Estimated Annual ROI</div>
+                <div class="number" id="roiPercentage">847%</div>
+                <div class="sub">Return on your automation investment</div>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="label">Annual Savings</div>
+                    <div class="value green" id="annualSavings">$67,500</div>
+                    <div class="sub">on labor costs</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">Extra Revenue</div>
+                    <div class="value purple" id="extraRevenue">$90,000</div>
+                    <div class="sub">from faster lead response</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">Hours Saved/Week</div>
+                    <div class="value blue" id="hoursSaved">52</div>
+                    <div class="sub">team hours reclaimed</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">Payback Period</div>
+                    <div class="value orange" id="paybackPeriod">14</div>
+                    <div class="sub">days</div>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <div class="icon">💡</div>
+                <div class="text" id="recommendation">
+                    <strong>Great ROI potential!</strong> Adjust the sliders to see your personalized ROI estimate.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-bar container">
+    <h3>Ready to Get These Results?</h3>
+    <p>Book a free discovery call and we'll build you a custom proof-of-concept — no commitment.</p>
+    <div class="cta-actions">
+        <a href="https://wa.me/971502904419" class="btn btn-primary">Chat on WhatsApp →</a>
+        <a href="mailto:afraznainar101@gmail.com" class="btn btn-outline">Email Us</a>
+    </div>
+</section>
+
+<footer class="container">
+    <p>© 2026 Nova Automata — Dubai, UAE. This calculator provides estimates based on industry benchmarks. Your actual results may vary.</p>
+</footer>
+
+<script>
+    // ─── DOM refs ──────────────────────────────────────────────────────
+    const inputs = {
+        inquiries: document.getElementById('inquiries'),
+        repetitive: document.getElementById('repetitive'),
+        minutes: document.getElementById('minutes'),
+        hourlyRate: document.getElementById('hourlyRate'),
+        dealValue: document.getElementById('dealValue'),
+        leads: document.getElementById('leads'),
+        convRate: document.getElementById('convRate'),
+    };
+
+    const displays = {
+        inquiriesVal: document.getElementById('inquiriesVal'),
+        repetitiveVal: document.getElementById('repetitiveVal'),
+        minutesVal: document.getElementById('minutesVal'),
+        hourlyRateVal: document.getElementById('hourlyRateVal'),
+        dealValueVal: document.getElementById('dealValueVal'),
+        leadsVal: document.getElementById('leadsVal'),
+        convRateVal: document.getElementById('convRateVal'),
+    };
+
+    const results = {
+        roiPercentage: document.getElementById('roiPercentage'),
+        annualSavings: document.getElementById('annualSavings'),
+        extraRevenue: document.getElementById('extraRevenue'),
+        hoursSaved: document.getElementById('hoursSaved'),
+        paybackPeriod: document.getElementById('paybackPeriod'),
+        recommendation: document.getElementById('recommendation'),
+    };
+
+    // ─── Presets ───────────────────────────────────────────────────────
+    const PRESETS = {
+        'real-estate':   { inquiries: 200, repetitive: 65, minutes: 6,  hourlyRate: 30, dealValue: 2000, leads: 80,  convRate: 8 },
+        'ecommerce':     { inquiries: 300, repetitive: 70, minutes: 4,  hourlyRate: 20, dealValue: 150,  leads: 200, convRate: 5 },
+        'clinic':        { inquiries: 60,  repetitive: 55, minutes: 7,  hourlyRate: 35, dealValue: 300,  leads: 40,  convRate: 15 },
+        'trading':       { inquiries: 80,  repetitive: 50, minutes: 10, hourlyRate: 40, dealValue: 5000, leads: 30,  convRate: 10 },
+        'restaurant':    { inquiries: 150, repetitive: 75, minutes: 3,  hourlyRate: 15, dealValue: 50,   leads: 100, convRate: 6 },
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const preset = PRESETS[btn.dataset.preset];
+            if (!preset) return;
+            Object.keys(preset).forEach(key => {
+                if (inputs[key]) inputs[key].value = preset[key];
+            });
+            calculate();
+        });
+    });
+
+    // ─── Calculate ─────────────────────────────────────────────────────
+    function calculate() {
+        // Read values
+        const inquiries  = parseFloat(inputs.inquiries.value);
+        const repetitive = parseFloat(inputs.repetitive.value) / 100;
+        const minutes    = parseFloat(inputs.minutes.value);
+        const hourlyRate = parseFloat(inputs.hourlyRate.value);
+        const dealValue  = parseFloat(inputs.dealValue.value);
+        const leads      = parseFloat(inputs.leads.value);
+        const convRate   = parseFloat(inputs.convRate.value) / 100;
+
+        // Update displays
+        displays.inquiriesVal.textContent = inquiries;
+        displays.repetitiveVal.textContent = Math.round(repetitive * 100);
+        displays.minutesVal.textContent = minutes;
+        displays.hourlyRateVal.textContent = '$' + hourlyRate;
+        displays.dealValueVal.textContent = '$' + dealValue;
+        displays.leadsVal.textContent = leads;
+        displays.convRateVal.textContent = Math.round(convRate * 100);
+
+        // ─── Calculations ──────────────────────────────────────────────
+        const daysPerMonth = 26; // ~6 working days per week
+        const monthsPerYear = 12;
+
+        // Inquiries per month
+        const inquiriesPerMonth = inquiries * daysPerMonth;
+
+        // AI handles 85% of repetitive inquiries
+        const automationRate = 0.85;
+        const automateablePerMonth = inquiriesPerMonth * repetitive * automationRate;
+
+        // Hours saved
+        const hoursPerMonthSaved = (automateablePerMonth * minutes) / 60;
+        const hoursPerWeekSaved = hoursPerMonthSaved / 4.33;
+        const hoursPerYearSaved = hoursPerMonthSaved * monthsPerYear;
+
+        // Dollar savings
+        const laborSavingsPerYear = hoursPerYearSaved * hourlyRate;
+
+        // Lead improvement: 3x conversion rate improvement from instant response
+        const convMultiplier = 3;
+        const newConvRate = Math.min(convRate * convMultiplier, 0.7); // cap at 70%
+        const additionalLeadsPerMonth = leads * (newConvRate - convRate);
+        const extraRevenuePerYear = additionalLeadsPerMonth * dealValue * monthsPerYear;
+
+        // Total benefit
+        const totalBenefitPerYear = laborSavingsPerYear + extraRevenuePerYear;
+
+        // Determine recommended plan
+        let planSetup, planMonthly;
+        if (inquiries <= 100) {
+            planSetup = 3000; planMonthly = 300;
+        } else if (inquiries <= 250) {
+            planSetup = 5000; planMonthly = 500;
+        } else {
+            planSetup = 8000; planMonthly = 800;
+        }
+
+        const planNames = { 3000: 'Starter', 5000: 'Growth', 8000: 'Enterprise' };
+        const planName = planNames[planSetup];
+
+        // First year cost
+        const firstYearCost = planSetup + (planMonthly * monthsPerYear);
+
+        // ROI
+        const roi = firstYearCost > 0 ? ((totalBenefitPerYear - firstYearCost) / firstYearCost) * 100 : 0;
+
+        // Payback period in days
+        const monthlyNetBenefit = totalBenefitPerYear / monthsPerYear;
+        const paybackMonths = monthlyNetBenefit > 0 ? planSetup / monthlyNetBenefit : 0;
+        const paybackDays = Math.round(paybackMonths * 30);
+
+        // ─── Update Results ────────────────────────────────────────────
+        results.roiPercentage.textContent = Math.round(roi) + '%';
+        results.annualSavings.textContent = '$' + formatNumber(Math.round(laborSavingsPerYear));
+        results.extraRevenue.textContent = '$' + formatNumber(Math.round(extraRevenuePerYear));
+        results.hoursSaved.textContent = Math.round(hoursPerWeekSaved);
+        results.paybackPeriod.textContent = paybackDays;
+
+        const totalDisplay = '$' + formatNumber(Math.round(totalBenefitPerYear));
+        results.recommendation.innerHTML = `
+            <strong>Recommended: ${planName} Plan</strong><br>
+            Based on your volume of ${inquiries} inquiries/day, the <strong>${planName}</strong> plan ($${planSetup.toLocaleString()} + $${planMonthly}/mo) is ideal.
+            You'd save ~<strong>${Math.round(hoursPerWeekSaved)} hours/week</strong> with a payback period of just <strong>${paybackDays} days</strong>.
+            Total first-year benefit: <strong>${totalDisplay}</strong>.
+        `;
+    }
+
+    function formatNumber(n) {
+        return n.toLocaleString('en-US');
+    }
+
+    // ─── Bind sliders ──────────────────────────────────────────────────
+    Object.values(inputs).forEach(input => {
+        input.addEventListener('input', () => {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            calculate();
+        });
+    });
+
+    // ─── Init ──────────────────────────────────────────────────────────
+    calculate();
+</script>
+</body>
+</html>
